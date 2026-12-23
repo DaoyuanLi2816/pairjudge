@@ -7,6 +7,7 @@ from dataclasses import asdict
 import numpy as np
 import pandas as pd
 
+from .calibration import apply_temperature, validate_temperature
 from .packing import PackerConfig, PairPacker
 from .validation import CLASSES, class_order, decisions, probabilities, validate_frame
 
@@ -70,6 +71,12 @@ class PairwiseJudge:
         self.label_order = class_order(label_order)
         self.metadata = metadata or {}
         self.packer = PairPacker(tokenizer, packer_config, label_mode="none")
+        cal = self.metadata.get("inference", {}).get("calibration")
+        self.temperature = (
+            validate_temperature(cal["temperature"])
+            if isinstance(cal, dict) and "temperature" in cal
+            else 1.0
+        )
 
     @classmethod
     def from_pretrained(
@@ -247,6 +254,7 @@ class PairwiseJudge:
             self.label_order,
             self.metadata["training"],
             self.metadata.get("source"),
+            calibration=self.metadata.get("inference", {}).get("calibration"),
         )
 
     def _pack_frame(self, df):
@@ -270,7 +278,7 @@ class PairwiseJudge:
             }
         )
 
-    def _forward(self, frame, batch_size):
+    def _forward_logits(self, frame, batch_size):
         import torch
 
         if not isinstance(batch_size, int) or batch_size <= 0:
@@ -278,7 +286,7 @@ class PairwiseJudge:
         if frame.empty:
             return np.empty((0, 3), dtype=np.float32)
         frame = frame.sort_values("length", ascending=False)
-        probs = []
+        chunks = []
         device = next(self.model.parameters()).device
         if hasattr(self.model, "eval"):
             self.model.eval()
@@ -294,11 +302,24 @@ class PairwiseJudge:
                     return_tensors="pt",
                 )
                 logits = self.model(**inputs.to(device)).logits
-                probs.append(logits.float().softmax(-1).cpu().numpy())
-        out = np.concatenate(probs)
+                chunks.append(logits.float().cpu().numpy())
+        out = np.concatenate(chunks)
         out = out[np.argsort(frame._order.to_numpy())]
-        probabilities(out, "model outputs")
-        return out[:, [self.label_order.index(label) for label in CLASSES]]
+        if not np.isfinite(out).all():
+            raise ValueError("non-finite model logits")
+        return out[:, [self.label_order.index(label) for label in CLASSES]].astype(
+            np.float32
+        )
+
+    def _forward(self, frame, batch_size):
+        if frame.empty:
+            return np.empty((0, 3), dtype=np.float32)
+        logits = self._forward_logits(frame, batch_size)
+        return apply_temperature(logits, self.temperature)
+
+    def predict_logits(self, df, batch_size=4):
+        """Return raw pre-softmax canonical logits (A/B/tie) for calibration fitting."""
+        return self._forward_logits(self._pack_frame(df), batch_size)
 
     def predict_proba(self, df, swap_debias=False, batch_size=4):
         """Canonical probabilities; averaging offers equivariance, not an accuracy guarantee."""

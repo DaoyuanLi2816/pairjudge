@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pairjudge"
-version = "0.3.0"
+version = "0.4.0"
 description = "Train and use verified pairwise preference judges with multi-turn packing and swap diagnostics"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -45,7 +45,7 @@ train = [
     "torch>=2.6,<3",
     "transformers>=4.57.6,<6",
     "huggingface-hub>=0.36.2,<3",
-    "peft>=0.18.1,<0.22",
+    "peft>=0.18.1,<0.24",
     "accelerate>=1.12,<2",
     "scikit-learn>=1.4",
     "pyarrow>=15",
@@ -56,7 +56,7 @@ test = [
     "ruff",
     "torch>=2.6,<3",
     "transformers>=4.57.6,<6",
-    "peft>=0.18.1,<0.22",
+    "peft>=0.18.1,<0.24",
     "accelerate>=1.12,<2",
     "scikit-learn>=1.4",
     "pyarrow>=15",

@@ -17,6 +17,12 @@ Core pieces:
   to one canonical schema.
 """
 
+from .calibration import (
+    apply_temperature,
+    calibrate_bundle,
+    expected_calibration_error,
+    fit_temperature,
+)
 from .data import (
     EMPTY_RESPONSE_PATTERNS,
     empty_and_identical_masks,
@@ -26,7 +32,7 @@ from .data import (
 )
 from .packing import PackedExample, PackerConfig, PairPacker, hard_label
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "PairPacker",
@@ -40,6 +46,10 @@ __all__ = [
     "EMPTY_RESPONSE_PATTERNS",
     "PairwiseJudge",
     "swap_average",
+    "apply_temperature",
+    "fit_temperature",
+    "expected_calibration_error",
+    "calibrate_bundle",
     "__version__",
 ]
 

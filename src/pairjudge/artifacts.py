@@ -70,6 +70,18 @@ def read_manifest(folder):
         target = folder / relative
         if not target.is_file() or sha256(target) != expected:
             raise ValueError(f"artifact file hash mismatch: {name}")
+    inference = metadata.get("inference", {})
+    calibration = inference.get("calibration") if isinstance(inference, dict) else None
+    if calibration is not None:
+        from .calibration import validate_temperature
+
+        if (
+            not isinstance(calibration, dict)
+            or calibration.get("method") != "temperature_scaling"
+            or "temperature" not in calibration
+        ):
+            raise ValueError("unsupported inference calibration metadata")
+        validate_temperature(calibration["temperature"])
     return metadata
 
 
@@ -165,6 +177,7 @@ def save_bundle(
     source=None,
     artifact_type="full",
     embedded_base=None,
+    calibration=None,
 ):
     from . import __version__
 
@@ -221,7 +234,7 @@ def save_bundle(
                 if str(next(model.parameters()).dtype) == "torch.float32"
                 else "auto",
                 "heuristics": "none",
-                "calibration": None,
+                "calibration": calibration,
             },
             "training": training,
             "source": source or {},
@@ -241,4 +254,16 @@ def save_bundle(
             if stage.resolve().parent != destination.parent:
                 raise RuntimeError("unsafe save-stage cleanup path")
             shutil.rmtree(stage)
+    inference = metadata.get("inference", {})
+    calibration = inference.get("calibration") if isinstance(inference, dict) else None
+    if calibration is not None:
+        from .calibration import validate_temperature
+
+        if (
+            not isinstance(calibration, dict)
+            or calibration.get("method") != "temperature_scaling"
+            or "temperature" not in calibration
+        ):
+            raise ValueError("unsupported inference calibration metadata")
+        validate_temperature(calibration["temperature"])
     return metadata

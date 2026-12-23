@@ -29,7 +29,8 @@ def input_record(record):
 
 
 def run_metadata(judge, swap):
-    return {
+    calibration = judge.metadata.get("inference", {}).get("calibration")
+    meta = {
         "model": judge.metadata.get(
             "public_model_id", judge.metadata.get("source", {}).get("model_id")
         ),
@@ -41,8 +42,11 @@ def run_metadata(judge, swap):
         "max_length": judge.packer.config.max_length,
         "device": judge.metadata.get("device"),
         "dtype": judge.metadata.get("dtype"),
-        "calibrated": False,
+        "calibrated": calibration is not None,
     }
+    if isinstance(calibration, dict) and "temperature" in calibration:
+        meta["temperature"] = calibration["temperature"]
+    return meta
 
 
 def parser():
