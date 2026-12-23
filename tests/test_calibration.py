@@ -11,6 +11,7 @@ from pairjudge import (
     apply_temperature,
     calibrate_bundle,
     expected_calibration_error,
+    fit_swap_temperature,
     fit_temperature,
 )
 from pairjudge.artifacts import read_manifest
@@ -88,3 +89,25 @@ def test_calibrate_bundle_persists_manifest_and_validates(tmp_path):
     assert updated["inference"]["calibration"]["method"] == "temperature_scaling"
     assert updated["inference"]["calibration"]["temperature"] == pytest.approx(1.42)
     assert read_manifest(tmp_path)["inference"]["calibration"]["validation_rows"] == 769
+
+
+def test_fit_swap_temperature_avoids_oversmoothing_dual_pass_predictions():
+    rng = np.random.default_rng(19)
+    n = 500
+    true_logits = rng.normal(0.0, 1.0, size=(n, 3))
+    true_probs = apply_temperature(true_logits, 1.0)
+    labels = np.array([rng.choice(3, p=row) for row in true_probs])
+
+    # Add opposing presentation-order bias + noise so single-pass logits appear
+    # overconfident while swap averaging already cancels much of the variance.
+    order_bias = np.array([0.8, -0.8, 0.0])
+    logits_ab = true_logits * 1.4 + order_bias + rng.normal(0.0, 0.6, size=(n, 3))
+    logits_ba = (
+        true_logits[:, [1, 0, 2]] * 1.4 + order_bias + rng.normal(0.0, 0.6, size=(n, 3))
+    )
+
+    single_fit = fit_temperature(logits_ab, labels)
+    swap_fit = fit_swap_temperature(logits_ab, logits_ba, labels)
+    assert swap_fit["method"] == "swap_temperature_scaling"
+    assert swap_fit["nll_after"] <= swap_fit["nll_before"]
+    assert swap_fit["temperature"] < single_fit["temperature"]

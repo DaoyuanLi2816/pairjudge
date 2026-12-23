@@ -60,4 +60,31 @@ The public model experiment is reproducible via `examples/public_judge.py`:
 freeze once, inspect manifest, reconstruct private text files from exact
 dataset revision and recorded IDs, train using the published seed configs,
 select on validation, then evaluate final test once. The frozen report contains
-no conversation text. See [evaluation](evaluation.md).
+no conversation text. See [evaluation](evaluation.md) and the
+[v0.4.0 3B/7B scaling, calibration, and distillation study](evaluation-v0.4.md).
+
+## Post-hoc temperature calibration
+
+`pairjudge.calibration` provides pure-NumPy temperature scaling and calibration
+error diagnostics (`expected_calibration_error`, `fit_temperature`,
+`fit_swap_temperature`, `apply_temperature`, and `calibrate_bundle`):
+
+```python
+from pairjudge import PairwiseJudge, calibrate_bundle, fit_swap_temperature
+
+judge = PairwiseJudge.from_pretrained("./output/judge/adapter", device="cuda:0")
+z_ab = judge.predict_logits(val_df, batch_size=16)
+z_ba = judge.predict_logits(judge._swap(val_df), batch_size=16)
+cal = fit_swap_temperature(z_ab, z_ba, val_labels)
+calibrate_bundle("./output/judge/adapter", cal["temperature"], fit_summary=cal)
+```
+
+Always fit temperatures on a held-out validation split, never on test data. Use
+`fit_swap_temperature` when deploying with `swap_debias=True`: as shown in the
+[v0.4.0 study](evaluation-v0.4.md), swap averaging already reduces variance and
+applying a temperature fitted only to single-pass logits can over-smooth
+dual-pass probabilities. When distilling from a teacher on Arena-style soft
+labels, prefer two-stage sequential distillation (pseudo-label pretraining
+followed by lower-LR human fine-tuning) rather than mixing high-entropy
+temperature-smoothed pseudo-labels 50/50 with one-hot human labels in a single
+high-LR pass.

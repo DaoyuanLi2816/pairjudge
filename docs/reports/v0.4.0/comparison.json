@@ -1,0 +1,159 @@
+{
+  "total_pipeline_seconds": 13545.9,
+  "distilled_3b_minus_direct_3b_calibrated_swap": {
+    "method": "2000 paired connected-group bootstrap replicates, percentile 95% intervals",
+    "groups": 889,
+    "log_loss_delta": {
+      "estimate": 0.07446729835839086,
+      "ci95": [
+        0.053795467545252613,
+        0.09408965588172968
+      ]
+    },
+    "accuracy_delta": {
+      "estimate": -0.1,
+      "ci95": [
+        -0.13902796319801128,
+        -0.0584475271908203
+      ]
+    },
+    "brier_delta": {
+      "estimate": 0.052755145155100006,
+      "ci95": [
+        0.03903273582482601,
+        0.06628309558414766
+      ]
+    }
+  },
+  "teacher_7b_minus_distilled_3b_calibrated_swap": {
+    "method": "2000 paired connected-group bootstrap replicates, percentile 95% intervals",
+    "groups": 889,
+    "log_loss_delta": {
+      "estimate": -0.10331084563151358,
+      "ci95": [
+        -0.12244078115720258,
+        -0.08308957641248928
+      ]
+    },
+    "accuracy_delta": {
+      "estimate": 0.127,
+      "ci95": [
+        0.08935518906115938,
+        0.16374748346275522
+      ]
+    },
+    "brier_delta": {
+      "estimate": -0.0715001484533,
+      "ci95": [
+        -0.08459883156142838,
+        -0.05728813246879829
+      ]
+    }
+  },
+  "teacher_7b_minus_direct_3b_calibrated_swap": {
+    "method": "2000 paired connected-group bootstrap replicates, percentile 95% intervals",
+    "groups": 889,
+    "log_loss_delta": {
+      "estimate": -0.028843547273122716,
+      "ci95": [
+        -0.04299490569004558,
+        -0.013418639031914198
+      ]
+    },
+    "accuracy_delta": {
+      "estimate": 0.027,
+      "ci95": [
+        -0.002955079139853711,
+        0.0556672453272679
+      ]
+    },
+    "brier_delta": {
+      "estimate": -0.018745003298199996,
+      "ci95": [
+        -0.028427500298861486,
+        -0.00838508011962484
+      ]
+    }
+  },
+  "distilled_3b_minus_v03_0.5b_swap": {
+    "method": "2000 paired connected-group bootstrap replicates, percentile 95% intervals",
+    "groups": 889,
+    "log_loss_delta": {
+      "estimate": 0.031358312185795496,
+      "ci95": [
+        0.01886373650251893,
+        0.0448943611538542
+      ]
+    },
+    "accuracy_delta": {
+      "estimate": -0.048,
+      "ci95": [
+        -0.08124388791374124,
+        -0.012364580190789303
+      ]
+    },
+    "brier_delta": {
+      "estimate": 0.022041698772801092,
+      "ci95": [
+        0.013040596364923702,
+        0.03175046349122729
+      ]
+    }
+  },
+  "direct_3b_minus_v03_0.5b_swap": {
+    "method": "2000 paired connected-group bootstrap replicates, percentile 95% intervals",
+    "groups": 889,
+    "log_loss_delta": {
+      "estimate": -0.04310898617259536,
+      "ci95": [
+        -0.06085490189016773,
+        -0.026275058744556008
+      ]
+    },
+    "accuracy_delta": {
+      "estimate": 0.052,
+      "ci95": [
+        0.018291755305991194,
+        0.08713154570616534
+      ]
+    },
+    "brier_delta": {
+      "estimate": -0.030713446382298906,
+      "ci95": [
+        -0.04255607301664789,
+        -0.019400582779122703
+      ]
+    }
+  },
+  "teacher_7b_minus_v03_0.5b_swap": {
+    "method": "2000 paired connected-group bootstrap replicates, percentile 95% intervals",
+    "groups": 889,
+    "log_loss_delta": {
+      "estimate": -0.07195253344571807,
+      "ci95": [
+        -0.08938066489424508,
+        -0.05399414664023108
+      ]
+    },
+    "accuracy_delta": {
+      "estimate": 0.079,
+      "ci95": [
+        0.04402258754601345,
+        0.1143247095075442
+      ]
+    },
+    "brier_delta": {
+      "estimate": -0.0494584496804989,
+      "ci95": [
+        -0.0616704624330527,
+        -0.03704174522816455
+      ]
+    }
+  },
+  "validation_selection": {
+    "rule": "lowest calibrated validation swap-average log-loss among 3B students",
+    "student_3b_direct_val_swap_log_loss": 1.042773585713451,
+    "student_3b_distilled_val_swap_log_loss": 1.0947700833117855,
+    "selected_3b_model": "student_3b_direct"
+  }
+}

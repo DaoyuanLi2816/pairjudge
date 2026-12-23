@@ -1,0 +1,43 @@
+{
+  "generated_utc": "2026-12-23T04:44:51.426283+00:00",
+  "model_revision": null,
+  "artifact_sha256": "c8900c0ae354905be90b1a4f1dfb6a01930fbcbe84f1cd6bba2b58037522c961",
+  "source": {
+    "role": "teacher",
+    "split_manifest_seed": 2816,
+    "train_data_provenance": {},
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "architecture": "qwen2"
+  },
+  "class_order": [
+    "a_wins",
+    "b_wins",
+    "tie"
+  ],
+  "packer": {
+    "max_length": 1024,
+    "ratios": [
+      0.2,
+      0.4,
+      0.4
+    ],
+    "min_tail_budget": 80,
+    "ellipsis": "......",
+    "final_instruction": "\n\n---\nWhich response is better? [A or B or tie]\nAnswer: ",
+    "round_header": "\n\n## Round {round}:",
+    "first_round_header": "## Round {round}:",
+    "prompt_prefix": "\n### Prompt:\n{text}",
+    "response_a_prefix": "\n\n### Response A:\n{text}",
+    "response_b_prefix": "\n\n### Response B:\n{text}",
+    "add_bos": true,
+    "add_eos": true,
+    "packing_format": "balanced_v2"
+  },
+  "mode": "swap_average",
+  "dtype": "bfloat16",
+  "labels": "teacher probabilities, not independent human annotations",
+  "temperature": 1.384007,
+  "elapsed_seconds": 1314.38,
+  "rows": 10000
+}

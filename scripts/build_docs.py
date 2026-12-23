@@ -18,6 +18,7 @@ PAGES = [
     "migration",
     "limits",
     "delivery-0.3.0",
+    "evaluation-v0.4",
 ]
 NAV = (
     '<a href="index.html">PairJudge</a>'

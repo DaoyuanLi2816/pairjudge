@@ -24,7 +24,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e . pytest
       - run: python -c "import importlib.util; assert importlib.util.find_spec('torch') is None"
-      - run: pytest -q tests/test_data.py tests/test_packing.py tests/test_judge.py::TestSwapAverage tests/test_training.py::TestConfig
+      - run: pytest -q tests/test_data.py tests/test_packing.py tests/test_calibration.py tests/test_judge.py::TestSwapAverage tests/test_training.py::TestConfig
       - run: pairjudge --version
   model:
     runs-on: ubuntu-latest

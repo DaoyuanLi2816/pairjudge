@@ -144,9 +144,7 @@ def prepare_splits() -> dict:
     split_stats = {}
     for sp in targets:
         part = (
-            frame[frame.split == sp][keep_cols]
-            .sort_values("id")
-            .reset_index(drop=True)
+            frame[frame.split == sp][keep_cols].sort_values("id").reset_index(drop=True)
         )
         part.to_parquet(data_dir / f"{sp}.parquet", index=False)
         split_stats[sp] = {
@@ -301,7 +299,9 @@ def calibrate_and_evaluate(
 
     val_labels = val_df[list(WINNER_COLUMNS)].to_numpy().argmax(1)
     val_logits_ab = judge.predict_logits(val_df, batch_size=eval_batch_size)
-    val_logits_ba = judge.predict_logits(judge._swap(val_df), batch_size=eval_batch_size)
+    val_logits_ba = judge.predict_logits(
+        judge._swap(val_df), batch_size=eval_batch_size
+    )
     cal_fit = fit_temperature(val_logits_ab, val_labels)
     temp = cal_fit["temperature"]
     val_swap_raw = swap_average(
@@ -820,7 +820,9 @@ def main() -> None:
         )
 
     ev_d = json.loads((direct_eval_dir / "evaluation.json").read_text(encoding="utf-8"))
-    ev_s = json.loads((distill_eval_dir / "evaluation.json").read_text(encoding="utf-8"))
+    ev_s = json.loads(
+        (distill_eval_dir / "evaluation.json").read_text(encoding="utf-8")
+    )
     val_d = ev_d["validation_calibration"]["val_swap_metrics_after"]["log_loss"]
     val_s = ev_s["validation_calibration"]["val_swap_metrics_after"]["log_loss"]
     winner = "student_3b_distilled" if val_s <= val_d else "student_3b_direct"
@@ -837,7 +839,9 @@ def main() -> None:
     # Pack compact JSON summary tarball (for lossless base64 printout)
     summary_tar = Path("/content/pj_v04_summary.tar.gz")
     with tarfile.open(summary_tar, "w:gz") as tf:
-        tf.add(WORK / "split-manifest-v0.4.0.json", arcname="split-manifest-v0.4.0.json")
+        tf.add(
+            WORK / "split-manifest-v0.4.0.json", arcname="split-manifest-v0.4.0.json"
+        )
         tf.add(data_dir / "pool_pl.parquet.json", arcname="pool_pl.parquet.json")
         tf.add(WORK / "reports" / "comparison.json", arcname="reports/comparison.json")
         for sub in ("teacher_7b", "student_3b_direct", "student_3b_distilled"):

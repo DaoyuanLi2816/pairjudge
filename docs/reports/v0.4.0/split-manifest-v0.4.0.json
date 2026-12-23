@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "dataset": "lmarena-ai/arena-human-preference-55k",
+  "dataset_revision": "18c298340948c0e7f7727399fd459cca6ce0ca6f",
+  "dataset_license": "apache-2.0",
+  "dataset_file_sha256": "0692154aaf20fc6649090c3f49b6b5dd1e693a765ecb5f0856ae0da5946f5be2",
+  "seed": 2816,
+  "v03_test_and_val_exact_match": true,
+  "raw_rows": 57477,
+  "valid_unique_rows": 56987,
+  "excluded_rows": 490,
+  "independent_groups": 50858,
+  "splits": {
+    "test": {
+      "rows": 1000,
+      "groups": 889,
+      "sha256": "5201c9bfe281f70405a7f8681cda2835ab1740b9eba9580ac7e756599f8267f4"
+    },
+    "validation": {
+      "rows": 769,
+      "groups": 686,
+      "sha256": "e7a83336184d0e7e313e42c39c8311830940b5a39ae96c3222821607bc1aa076"
+    },
+    "train_human": {
+      "rows": 10001,
+      "groups": 8895,
+      "sha256": "ac58d494ed6451b3814f1206690ac28312dde94902c55a4755c211173728b8c9"
+    },
+    "pool_unlabeled": {
+      "rows": 10000,
+      "groups": 8902,
+      "sha256": "c6f7af4e5a5cabb06b4e0ba69fc569eead4725102d60b9eda706305184d65c9b"
+    }
+  },
+  "prior_from_train_human": [
+    0.34126587341265874,
+    0.34596540345965404,
+    0.3127687231276872
+  ],
+  "overlap_audit": "zero group/prompt/pair/conversation hash overlap across test, validation, train_human, and pool_unlabeled"
+}

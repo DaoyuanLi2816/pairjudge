@@ -16,18 +16,18 @@
 
 The methods originated in the **4th-place, gold-medal solution** to [LMSYS — Chatbot Arena Human Preference Predictions](https://www.kaggle.com/competitions/lmsys-chatbot-arena/overview). The new 0.5B example is a small, separately evaluated model; the competition medal is not its quality certification.
 
-[**Example model**](https://huggingface.co/DaoyuanLi/pairjudge-qwen2.5-0.5b-v0.3) · [**Evaluation and costs**](docs/evaluation.md) · [**User guide**](docs/usage.md) · [**Artifact contract**](docs/artifacts.md) · [**Migration from 0.2**](docs/migration.md)
+[**Example model**](https://huggingface.co/DaoyuanLi/pairjudge-qwen2.5-0.5b-v0.3) · [**v0.4.0 3B/7B study**](docs/evaluation-v0.4.md) · [**Evaluation and costs**](docs/evaluation.md) · [**User guide**](docs/usage.md) · [**Artifact contract**](docs/artifacts.md) · [**Migration from 0.2**](docs/migration.md)
 
 ## Install and compare
 
 Model inference and training use Python **3.10+**. The lightweight core supports Python **3.9+**, with no Torch requirement. First inference downloads approximately **2 GB** of safe model weights and tokenizer files; CPU FP32 uses more memory than the weights. The public FP32 merged bundle also defaults to FP32 on CUDA, preserving its tested merge behavior. You can request CPU explicitly.
 
 ```bash
-python -m pip install "pairjudge[judge]==0.3.0"
+python -m pip install "pairjudge[judge]==0.4.0"
 pairjudge compare --prompt "Why does ice float?" --a "Its crystal structure lowers its density." --b "Cold objects always rise." --swap
 ```
 
-The built-in model reference pins an exact Hub commit. Output is JSON with probabilities, verdict, model revision, dtype, mode and per-field truncation diagnostics. **Probabilities are uncalibrated.** A numerical tie at the maximum is reported as `ambiguous`; the learned `tie` class is a separate outcome.
+The built-in model reference pins an exact Hub commit. Output is JSON with probabilities, verdict, model revision, dtype, mode, calibration metadata and per-field truncation diagnostics. The built-in 0.5B example is uncalibrated; `pairjudge.calibration` adds post-hoc single-pass and swap-aware temperature scaling (`fit_temperature`, `fit_swap_temperature`, `calibrate_bundle`) plus ECE/MCE/Brier diagnostics. A numerical tie at the maximum is reported as `ambiguous`; the learned `tie` class is a separate outcome.
 
 ```python
 from pairjudge import PairwiseJudge, from_pairs
@@ -93,7 +93,7 @@ flowchart LR
 ```
 
 ```bash
-python -m pip install "pairjudge[train]==0.3.0"
+python -m pip install "pairjudge[train]==0.4.0"
 python -m pairjudge.training --cfg examples/configs/quickstart.yaml
 python -m pairjudge.pseudo_label --model ./output/judge-quickstart/merged --data pool.parquet --out pool_pl.parquet --swap-debias
 ```
@@ -104,12 +104,16 @@ Training needs your own canonical data and a pinned backbone revision. [Training
 
 The public example fine-tunes Apache-2.0 [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) on Apache-2.0 [Arena human preferences](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k), using frozen groups and unchanged human labels. It is intended for local experimentation and measured A/B diagnostics, not high-stakes decisions or a replacement for human evaluation. Results, exact revisions, split IDs, paired intervals, costs and failures are in the [report](docs/evaluation.md). No new distillation quality gain is claimed.
 
-On 1,000 frozen test rows (889 groups), the validation-selected example scores
-**1.06681 → 1.05855 log-loss** and **41.6% → 45.2% accuracy** with swap averaging.
-The paired accuracy difference is +3.6 points (95% group-bootstrap interval
-+1.03 to +6.25 points). On a shared RTX 4080, FP32 single/dual latency is about
-48/99 ms for one pair. Tie recall remains low, 547 rows are truncated, and two
-seeds differ materially; read the report before relying on a verdict.
+On 1,000 frozen test rows (889 groups), the validation-selected 0.5B example scores
+**1.06681 → 1.05855 log-loss** and **41.6% → 45.2% accuracy** with swap averaging
+(`max_length=512`, 547 truncated rows). In the [v0.4.0 A100 scaling & distillation study](docs/evaluation-v0.4.md)
+on the **exact same 1,000-row / 889-group frozen test split** at `max_length=1024` (166 truncated rows),
+**Qwen2.5-3B-Instruct** reaches **1.01384 log-loss / 50.4% accuracy** (`-0.0431` log-loss, `+5.2 pp`
+paired 95% CI `[+1.83, +8.71]` vs 0.5B) and **Qwen2.5-7B-Instruct** reaches **0.97706 log-loss / 53.1% accuracy / 0.0261 ECE**
+(`-0.0720` log-loss, `+7.9 pp` paired 95% CI `[+4.40, +11.43]`, tie recall `18.0% → 33.9%`).
+That study also documents two audited negative findings: single-pass temperature scaling over-smooths
+swap-averaged probabilities (motivating `fit_swap_temperature`), and naive 50/50 high-entropy soft-KL
+mixing collapsed compared to direct human training (rejected automatically by validation selection).
 
 The **historical 0.2 experiment** recorded 1.0496 → 1.0462 log-loss, 45.6% → 45.1% accuracy and 29.2% single-pass verdict flips on 2,000 held-out rows, after 16k training pairs on an RTX 4080 (~25 minutes). Its [script](examples/position_bias_experiment.py) used unpinned downloads and a random row split with aggregate-only output. These numbers remain historical diagnostics, with no paired uncertainty or grouped test guarantee; they are not the new model's acceptance threshold. Use the 0.2 source/API to inspect that historical experiment.
 

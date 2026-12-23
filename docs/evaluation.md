@@ -2,6 +2,8 @@
 
 This report evaluates the trained 0.5B example, independently of the historical competition ensemble. Numbers below are generated from auditable predictions on the same 1,000 human-labeled test rows (889 connected groups). No calibration or pseudo-labels were used.
 
+> **v0.4.0 update:** See [v0.4.0 3B/7B scaling, calibration, and distillation study](evaluation-v0.4.md) for audited A100-40GB results on this **exact same 1,000-row / 889-group frozen test split** (`Qwen2.5-3B-Instruct` reaches `1.01384` log-loss / `50.4%` accuracy and `Qwen2.5-7B-Instruct` reaches `0.97706` log-loss / `53.1%` accuracy / `0.0261` ECE at `max_length=1024`, alongside verified negative findings on single-pass temperature over-smoothing of swap averages and naive 50/50 high-entropy soft-KL mixing).
+
 ## Frozen data and selection
 
 Base: [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), commit `7ae557604adf67be50417f59c2c2f167def9a775`, Apache-2.0. Data: [Arena human preferences](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k), commit `18c298340948c0e7f7727399fd459cca6ce0ca6f`, Apache-2.0. Of 57,477 source rows, 490 invalid/empty/identical/duplicate rows were excluded without relabeling; 56,987 unique usable rows remained.

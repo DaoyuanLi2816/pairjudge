@@ -21,6 +21,7 @@ from .calibration import (
     apply_temperature,
     calibrate_bundle,
     expected_calibration_error,
+    fit_swap_temperature,
     fit_temperature,
 )
 from .data import (
@@ -48,6 +49,7 @@ __all__ = [
     "swap_average",
     "apply_temperature",
     "fit_temperature",
+    "fit_swap_temperature",
     "expected_calibration_error",
     "calibrate_bundle",
     "__version__",

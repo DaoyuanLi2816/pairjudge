@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.4.0 - 2026-12-23
+
+- Add pure-NumPy post-hoc probability calibration and calibration-error
+  diagnostics in `pairjudge.calibration` (`fit_temperature`,
+  `fit_swap_temperature`, `apply_temperature`, `expected_calibration_error`,
+  `calibrate_bundle`), preserving Python 3.9+ torch-free core compatibility and
+  exact swap equivariance.
+- Integrate temperature scaling into `PairwiseJudge` (`predict_logits`,
+  `temperature`, manifest persistence, and `calibrated` / `temperature` CLI
+  metadata) while preserving backwards compatibility with uncalibrated `v0.3.0`
+  bundles.
+- Publish the audited A100-40GB 3B/7B scaling, calibration, and distillation
+  study ([docs/evaluation-v0.4.md](docs/evaluation-v0.4.md),
+  [docs/reports/v0.4.0/](docs/reports/v0.4.0/comparison.json)) on the exact
+  frozen `v0.3.0` 1,000-row / 889-group test cohort: `Qwen2.5-3B-Instruct`
+  reaches `1.01384` swap log-loss / `50.4%` accuracy and `Qwen2.5-7B-Instruct`
+  reaches `0.97706` swap log-loss / `53.1%` accuracy / `0.0261` ECE at
+  `max_length=1024`, alongside audited negative results on single-pass
+  temperature over-smoothing of swap averages and naive 50/50 high-entropy
+  soft-KL mixing.
+- Widen `peft` upper bound to `<0.24` for current Transformers/PEFT stacks and
+  include `tests/test_calibration.py` in the torch-free CI core test matrix.
+
 ## 0.3.0 - 2026-10-04
 
 - Publish a separately evaluated, trained 0.5B example judge with fixed model
