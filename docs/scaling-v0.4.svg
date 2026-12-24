@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="PairJudge v0.4.0 same-cohort scaling study on 1,000 frozen Arena test rows: 0.5B to 3B to 7B lowers swap log-loss from 1.0586 to 0.9771 and raises accuracy from 45.2% to 53.1%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#17153b"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="bar7b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="bar3b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="bar05b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="barNeg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9f1239"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="420" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="918" height="418" rx="15" fill="none" stroke="#312e81" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="32" y="40" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fbbf24">PAIRJUDGE v0.4.0 · EXACT SAME 1,000-ROW / 889-GROUP FROZEN ARENA TEST COHORT</text>
+    <text x="32" y="68" font-size="22" font-weight="800" fill="#f8fafc">Scaling 0.5B → 3B → 7B Drives Swap Log-Loss Below 1.00</text>
+    <text x="32" y="90" font-size="12.5" fill="#cbd5e1">Swap-averaged accuracy (%) &amp; log-loss on Apache-2.0 Qwen2.5 judges (A100-40GB BF16 · paired connected-group bootstrap)</text>
+  </g>
+
+  <!-- Chart axis: x=224 to x=624 (400px represents 30% to 60% accuracy => 13.333px per 1%) -->
+  <g stroke="#312e81" stroke-width="1" stroke-dasharray="3,4">
+    <line x1="224" y1="116" x2="224" y2="350"/>
+    <line x1="357.3" y1="116" x2="357.3" y2="350"/>
+    <line x1="490.7" y1="116" x2="490.7" y2="350"/>
+    <line x1="624" y1="116" x2="624" y2="350"/>
+  </g>
+  <!-- Uniform baseline vertical ref at 34.1% => x = 224 + 4.1*13.333 = 278.7 -->
+  <line x1="278.7" y1="116" x2="278.7" y2="350" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="278.7" y="110" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">uniform 34.1% (LL 1.099)</text>
+
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">
+    <text x="224" y="368">30%</text>
+    <text x="357.3" y="368">40%</text>
+    <text x="490.7" y="368">50%</text>
+    <text x="624" y="368">60% accuracy</text>
+  </g>
+
+  <!-- 4 horizontal rows -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Row 1: 7B Teacher (53.1% -> width (53.1-30)*13.333 = 308.0px) -->
+    <text x="32" y="144" font-size="13.5" font-weight="800" fill="#ecfdf5">7B Teacher (v0.4.0)</text>
+    <text x="32" y="160" font-size="11" fill="#6ee7b7">len=1024 · 10k human · ECE 0.026</text>
+    <rect x="224" y="130" width="308.0" height="28" rx="5" fill="url(#bar7b)"/>
+    <text x="540" y="149" font-size="13" font-weight="800" fill="#6ee7b7">53.1% · LL 0.977</text>
+
+    <!-- Row 2: 3B Direct (50.4% -> width (50.4-30)*13.333 = 272.0px) -->
+    <text x="32" y="202" font-size="13.5" font-weight="700" fill="#e0f2fe">3B Direct (v0.4.0)</text>
+    <text x="32" y="218" font-size="11" fill="#7dd3fc">len=1024 · 10k human · val-selected</text>
+    <rect x="224" y="188" width="272.0" height="28" rx="5" fill="url(#bar3b)"/>
+    <text x="504" y="207" font-size="13" font-weight="700" fill="#bae6fd">50.4% · LL 1.014</text>
+
+    <!-- Row 3: 0.5B Example v0.3.0 (45.2% -> width (45.2-30)*13.333 = 202.7px) -->
+    <text x="32" y="260" font-size="13.5" font-weight="700" fill="#f1f5f9">0.5B Baseline (v0.3.0)</text>
+    <text x="32" y="276" font-size="11" fill="#94a3b8">len=512 · 8k human · 547 cuts</text>
+    <rect x="224" y="246" width="202.7" height="28" rx="5" fill="url(#bar05b)"/>
+    <text x="435" y="265" font-size="12.5" font-weight="700" fill="#cbd5e1">45.2% · LL 1.059</text>
+
+    <!-- Row 4: 3B Distilled Negative Control (40.4% -> width (40.4-30)*13.333 = 138.7px) -->
+    <text x="32" y="318" font-size="13" font-weight="700" fill="#fecdd3">3B Naive 50/50 Soft-KL</text>
+    <text x="32" y="334" font-size="11" fill="#fda4af">T=1.384 mix · rejected by val gate</text>
+    <rect x="224" y="304" width="138.7" height="28" rx="5" fill="url(#barNeg)" fill-opacity="0.85"/>
+    <text x="371" y="323" font-size="12.5" font-weight="700" fill="#fda4af">40.4% · LL 1.089 (negative)</text>
+  </g>
+
+  <!-- Right summary cards -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="668" y="124" width="220" height="72" rx="10" fill="#0f2922" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="684" y="146" font-size="11" font-weight="700" fill="#6ee7b7">7B vs 0.5B (PAIRED 95% CI)</text>
+    <text x="684" y="170" font-size="17.5" font-weight="800" fill="#ffffff">−0.072 LL · +7.9 pp</text>
+    <text x="684" y="186" font-size="10.5" fill="#a7f3d0">LL [−0.089, −0.054] · Acc [+4.4, +11.4]</text>
+
+    <rect x="668" y="208" width="220" height="68" rx="10" fill="#172554" fill-opacity="0.7" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="684" y="230" font-size="11" font-weight="700" fill="#7dd3fc">TIE RECALL &amp; CONTEXT</text>
+    <text x="684" y="253" font-size="17.5" font-weight="800" fill="#ffffff">18.0% → 33.9% tie</text>
+    <text x="684" y="268" font-size="10.5" fill="#bae6fd">Truncation cut 547 → 166 / 1,000</text>
+
+    <rect x="668" y="288" width="220" height="68" rx="10" fill="#2e1065" fill-opacity="0.55" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="684" y="310" font-size="11" font-weight="700" fill="#fde68a">CALIBRATION FINDING</text>
+    <text x="684" y="332" font-size="15" font-weight="800" fill="#ffffff">fit_swap_temperature</text>
+    <text x="684" y="348" font-size="10.5" fill="#fef08a">Fixes single-pass T over-smoothing</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="32" y="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">Source: docs/reports/v0.4.0/comparison.json · 2,000 connected-group bootstrap replicates · includes audited negative distillation result</text>
+</svg>

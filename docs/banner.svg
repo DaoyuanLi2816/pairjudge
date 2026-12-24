@@ -83,7 +83,7 @@
     </g>
   </g>
 
-  <!-- ===== card 3: pseudo-label distillation ===== -->
+  <!-- ===== card 3: calibration & scaling ===== -->
   <g>
     <rect x="690" y="30" width="156" height="190" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.13"/>
     <circle cx="720" cy="62" r="16" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.4"/>
@@ -92,12 +92,12 @@
     </g>
     <circle cx="720" cy="74.5" r="1.8" fill="#a78bfa"/>
     <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-      <text x="706" y="102" font-size="14" font-weight="700" fill="#f1f5f9">Pseudo-label</text>
+      <text x="706" y="102" font-size="14" font-weight="700" fill="#f1f5f9">Calibration &amp;</text>
       <text x="706" y="120" font-size="14" font-weight="700" fill="#f1f5f9">distillation</text>
-      <text x="706" y="142" font-size="11.5" fill="#94a3b8">judge labels the pool,</text>
-      <text x="706" y="158" font-size="11.5" fill="#94a3b8">retrain with KL loss</text>
-      <text x="706" y="180" font-size="10.5" fill="#fcd34d" fill-opacity="0.9">the recipe behind</text>
-      <text x="706" y="195" font-size="10.5" fill="#fcd34d" fill-opacity="0.9">4th of 1,849</text>
+      <text x="706" y="142" font-size="11.5" fill="#94a3b8">swap-aware temp</text>
+      <text x="706" y="158" font-size="11.5" fill="#94a3b8">scaling &amp; KL training</text>
+      <text x="706" y="180" font-size="10.5" fill="#fcd34d" fill-opacity="0.9">0.5B → 7B verified</text>
+      <text x="706" y="195" font-size="10.5" fill="#fcd34d" fill-opacity="0.9">LL 0.977 · ECE 0.026</text>
     </g>
   </g>
 </svg>

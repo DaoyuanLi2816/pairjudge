@@ -6,6 +6,7 @@
 
 [![CI](https://github.com/DaoyuanLi2816/pairjudge/actions/workflows/ci.yml/badge.svg)](https://github.com/DaoyuanLi2816/pairjudge/actions)
 [![PyPI](https://img.shields.io/pypi/v/pairjudge)](https://pypi.org/project/pairjudge/)
+[![Docs](https://img.shields.io/badge/docs-online-087f70)](https://daoyuanli2816.github.io/pairjudge/)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Kaggle Gold](https://img.shields.io/badge/Kaggle-Gold%20%C2%B7%204th%20of%201849-FFD700)](https://www.kaggle.com/competitions/lmsys-chatbot-arena/leaderboard)
@@ -16,7 +17,7 @@
 
 The methods originated in the **4th-place, gold-medal solution** to [LMSYS — Chatbot Arena Human Preference Predictions](https://www.kaggle.com/competitions/lmsys-chatbot-arena/overview). The new 0.5B example is a small, separately evaluated model; the competition medal is not its quality certification.
 
-[**Example model**](https://huggingface.co/DaoyuanLi/pairjudge-qwen2.5-0.5b-v0.3) · [**v0.4.0 3B/7B study**](docs/evaluation-v0.4.md) · [**Evaluation and costs**](docs/evaluation.md) · [**User guide**](docs/usage.md) · [**Artifact contract**](docs/artifacts.md) · [**Migration from 0.2**](docs/migration.md)
+[**Online docs**](https://daoyuanli2816.github.io/pairjudge/) · [**Example model**](https://huggingface.co/DaoyuanLi/pairjudge-qwen2.5-0.5b-v0.3) · [**v0.4.0 3B/7B study**](docs/evaluation-v0.4.md) · [**Evaluation and costs**](docs/evaluation.md) · [**User guide**](docs/usage.md) · [**Artifact contract**](docs/artifacts.md) · [**Migration from 0.2**](docs/migration.md)
 
 ## Install and compare
 
@@ -101,6 +102,10 @@ python -m pairjudge.pseudo_label --model ./output/judge-quickstart/merged --data
 Training needs your own canonical data and a pinned backbone revision. [Training and the two-phase example](docs/training.md) explains grouped validation, metadata, precision and the single-device scope. Exported bundles are inference artifacts, not optimizer-resume checkpoints. Existing output directories are never overwritten.
 
 ## New example model and historical evidence
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DaoyuanLi2816/pairjudge/main/docs/scaling-v0.4.svg" alt="PairJudge v0.4.0 same-cohort scaling study: 0.5B to 3B to 7B lowers swap log-loss from 1.059 to 0.977 and raises accuracy from 45.2% to 53.1% on 1,000 frozen Arena test rows" width="920">
+</p>
 
 The public example fine-tunes Apache-2.0 [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) on Apache-2.0 [Arena human preferences](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k), using frozen groups and unchanged human labels. It is intended for local experimentation and measured A/B diagnostics, not high-stakes decisions or a replacement for human evaluation. Results, exact revisions, split IDs, paired intervals, costs and failures are in the [report](docs/evaluation.md). No new distillation quality gain is claimed.
 

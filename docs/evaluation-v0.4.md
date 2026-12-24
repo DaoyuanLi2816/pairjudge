@@ -2,6 +2,8 @@
 
 This report evaluates three new judges (`Qwen2.5-7B-Instruct` teacher, `Qwen2.5-3B-Instruct` direct baseline, and `Qwen2.5-3B-Instruct` soft-KL distilled student) on the **exact frozen 1,000-row / 889-group test cohort** and **769-row / 686-group validation cohort** established in [v0.3.0](evaluation.md). All raw artifacts are archived under [docs/reports/v0.4.0/](reports/v0.4.0/comparison.json).
 
+![PairJudge v0.4.0 same-cohort scaling study: 0.5B to 3B to 7B lowers swap log-loss from 1.059 to 0.977 and raises accuracy from 45.2% to 53.1%](scaling-v0.4.svg)
+
 ## Experimental protocol and data provenance
 
 - **Dataset**: [lmarena-ai/arena-human-preference-55k](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k), commit `18c298340948c0e7f7727399fd459cca6ce0ca6f` (Apache-2.0, `56,987` unique valid rows after the unchanged 490-row exclusion filter).

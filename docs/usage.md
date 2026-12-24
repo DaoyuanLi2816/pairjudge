@@ -1,6 +1,6 @@
 # Use a trained judge
 
-Install `python -m pip install 'pairjudge[judge]==0.3.0'` in a Python 3.10+
+Install `python -m pip install 'pairjudge[judge]==0.4.0'` in a Python 3.10+
 environment. For CPU-only Torch, install from the official CPU wheel index
 first. The first run downloads about 2 GB; it does not upload your input.
 

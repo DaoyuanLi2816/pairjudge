@@ -20,11 +20,19 @@ PAGES = [
     "delivery-0.3.0",
     "evaluation-v0.4",
 ]
+NAV_PAGES = [
+    ("usage", "Usage"),
+    ("artifacts", "Artifacts"),
+    ("training", "Training"),
+    ("evaluation", "Evaluation"),
+    ("evaluation-v0.4", "v0.4 Scaling"),
+    ("migration", "Migration"),
+    ("limits", "Limits"),
+]
 NAV = (
     '<a href="index.html">PairJudge</a>'
     + "".join(
-        f'<a href="{name}.html">{html.escape(name.replace("-", " ").title())}</a>'
-        for name in PAGES[:6]
+        f'<a href="{name}.html">{html.escape(label)}</a>' for name, label in NAV_PAGES
     )
     + '<a href="https://github.com/DaoyuanLi2816/pairjudge">GitHub</a>'
 )
@@ -75,6 +83,8 @@ for page in PAGES:
     render(ROOT / "docs" / f"{page}.md", page)
 shutil.copy2(ROOT / "docs/banner.svg", OUTPUT / "banner.svg")
 shutil.copy2(ROOT / "docs/workflow.svg", OUTPUT / "workflow.svg")
+if (ROOT / "docs/scaling-v0.4.svg").exists():
+    shutil.copy2(ROOT / "docs/scaling-v0.4.svg", OUTPUT / "scaling-v0.4.svg")
 if (ROOT / "docs/reports").exists():
     shutil.copytree(ROOT / "docs/reports", OUTPUT / "reports", dirs_exist_ok=True)
 (OUTPUT / ".nojekyll").write_text("", encoding="utf-8")

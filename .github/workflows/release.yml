@@ -78,5 +78,23 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: qualified-distributions
+          path: candidate
       - run: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
-      - run: python scripts/verify_public.py --candidate-hashes docs/reports/v0.3.0/package-sha256.json --install
+      - name: Verify exact published PyPI version and hashes
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          hashes = {
+              p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in sorted(Path("candidate").iterdir())
+              if p.name.endswith((".whl", ".tar.gz"))
+          }
+          Path("candidate-sha256.json").write_text(json.dumps(hashes, indent=2), encoding="utf-8")
+          PY
+          python scripts/verify_public.py --version "${TAG#v}" --candidate-hashes candidate-sha256.json --install
