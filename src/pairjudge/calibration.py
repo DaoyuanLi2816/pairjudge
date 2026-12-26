@@ -60,19 +60,8 @@ def expected_calibration_error(probs, labels, n_bins: int = 15) -> dict:
     if not isinstance(n_bins, int) or n_bins <= 0:
         raise ValueError("n_bins must be a positive integer")
     p = probabilities(probs, "probabilities").astype(np.float64)
-    y = np.asarray(labels)
-    if y.ndim == 2:
-        if y.shape != p.shape:
-            raise ValueError("soft labels shape must match probabilities")
-        hard = y.argmax(axis=1)
-        targets = y.astype(np.float64)
-    else:
-        if y.ndim != 1 or len(y) != len(p):
-            raise ValueError("labels must be 1D with the same length as probabilities")
-        hard = y.astype(int)
-        if np.any((hard < 0) | (hard >= 3)):
-            raise ValueError("hard labels must be in {0, 1, 2}")
-        targets = np.eye(3, dtype=np.float64)[hard]
+    targets = _coerce_targets(labels, len(p))
+    hard = targets.argmax(axis=1)
     if len(p) == 0:
         raise ValueError("calibration diagnostics require at least one row")
 
@@ -155,13 +144,12 @@ def _coerce_targets(labels, n_rows: int) -> np.ndarray:
     y = np.asarray(labels)
     if y.ndim == 2:
         if y.shape != (n_rows, 3):
-            raise ValueError("soft labels shape must match logits")
+            raise ValueError("soft labels must have shape (N, 3)")
         return probabilities(y, "labels").astype(np.float64)
     if y.ndim == 1 and len(y) == n_rows:
-        hard = y.astype(int)
-        if np.any((hard < 0) | (hard >= 3)):
+        if not np.isin(y, [0, 1, 2]).all():
             raise ValueError("hard labels must be in {0, 1, 2}")
-        return np.eye(3, dtype=np.float64)[hard]
+        return np.eye(3, dtype=np.float64)[y.astype(int)]
     raise ValueError("labels must be 1D hard indices or (N, 3) soft probabilities")
 
 

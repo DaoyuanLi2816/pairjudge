@@ -59,6 +59,23 @@ def test_expected_calibration_error_bounds_and_validation():
         apply_temperature(np.zeros((2, 3)), temperature=-1.0)
 
 
+@pytest.mark.parametrize("labels", [[1.9], [-0.1]])
+def test_calibration_rejects_fractional_class_indices(labels):
+    logits = np.array([[0.0, 2.0, 1.0]])
+    with pytest.raises(ValueError, match="hard labels"):
+        expected_calibration_error(apply_temperature(logits), labels)
+    with pytest.raises(ValueError, match="hard labels"):
+        fit_temperature(logits, labels)
+    with pytest.raises(ValueError, match="hard labels"):
+        fit_swap_temperature(logits, logits[:, [1, 0, 2]], labels)
+
+
+@pytest.mark.parametrize("labels", [[[0.5, 0.5, 0.5]], [[-1, 2, 0]], [[np.nan, 0, 1]]])
+def test_calibration_diagnostics_reject_invalid_soft_labels(labels):
+    with pytest.raises(ValueError, match="labels"):
+        expected_calibration_error([[0.7, 0.2, 0.1]], labels)
+
+
 def test_calibrate_bundle_persists_manifest_and_validates(tmp_path):
     weights = tmp_path / "model.safetensors"
     weights.write_bytes(b"fake-safetensors")
