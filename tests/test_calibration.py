@@ -59,6 +59,58 @@ def test_expected_calibration_error_bounds_and_validation():
         apply_temperature(np.zeros((2, 3)), temperature=-1.0)
 
 
+@pytest.mark.parametrize(
+    "bad_labels",
+    [
+        [1.9],
+        [-0.1],
+        [np.nan],
+        [np.inf],
+        [True],
+        [False],
+        ["1"],
+        [1 + 0j],
+    ],
+)
+def test_calibration_rejects_invalid_hard_labels(bad_labels):
+    logits = np.array([[0.0, 2.0, 1.0]])
+    probs = apply_temperature(logits)
+    with pytest.raises(ValueError, match="hard labels"):
+        expected_calibration_error(probs, bad_labels)
+    with pytest.raises(ValueError, match="hard labels"):
+        fit_temperature(logits, bad_labels)
+    with pytest.raises(ValueError, match="hard labels"):
+        fit_swap_temperature(logits, logits[:, [1, 0, 2]], bad_labels)
+
+
+@pytest.mark.parametrize(
+    "bad_soft_labels",
+    [
+        [[0.5, 0.5, 0.5]],
+        [[-0.2, 1.0, 0.2]],
+        [[np.nan, 0.5, 0.5]],
+        [[0.5, 0.5]],
+    ],
+)
+def test_calibration_rejects_invalid_soft_labels(bad_soft_labels):
+    logits = np.array([[0.0, 2.0, 1.0]])
+    probs = apply_temperature(logits)
+    with pytest.raises(ValueError, match="labels"):
+        expected_calibration_error(probs, bad_soft_labels)
+    with pytest.raises(ValueError, match="labels"):
+        fit_temperature(logits, bad_soft_labels)
+    with pytest.raises(ValueError, match="labels"):
+        fit_swap_temperature(logits, logits[:, [1, 0, 2]], bad_soft_labels)
+
+
+def test_calibration_accepts_integral_float_and_valid_soft_labels():
+    probs = np.array([[0.7, 0.2, 0.1], [0.1, 0.8, 0.1]])
+    diag_int = expected_calibration_error(probs, [0, 1])
+    diag_flt = expected_calibration_error(probs, [0.0, 1.0])
+    diag_soft = expected_calibration_error(probs, [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+    assert diag_int == diag_flt == diag_soft
+
+
 def test_calibrate_bundle_persists_manifest_and_validates(tmp_path):
     weights = tmp_path / "model.safetensors"
     weights.write_bytes(b"fake-safetensors")
